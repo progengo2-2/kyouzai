@@ -3,7 +3,7 @@ class User < ApplicationRecord
          :registerable,
          :rememberable,
          :validatable
-
+  has_many :posts, dependent: :destroy
   validates :name, presence: true
   validates :student_number, presence: true,
             uniqueness: { case_sensitive: false }

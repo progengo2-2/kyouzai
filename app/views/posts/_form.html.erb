@@ -1,0 +1,30 @@
+<%= form_with model: post do |f| %>
+
+  <% post.errors.full_messages.each do |message| %>
+    <p style="color: red;"><%= message %></p>
+  <% end %>
+
+  <div>
+    <%= f.label :title, "タイトル" %>
+    <%= f.text_field :title, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :subject, "科目名" %>
+    <%= f.text_field :subject, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :content, "説明・補足" %>
+    <%= f.text_area :content, rows: 6 %>
+  </div>
+
+  <div>
+    <%= f.label :pdf, "PDFファイル" %>
+    <%= f.file_field :pdf, accept: "application/pdf" %>
+    <p>PDF形式・最大20MB</p>
+  </div>
+
+  <%= f.submit "投稿する" %>
+
+<% end %>

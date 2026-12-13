@@ -1,0 +1,21 @@
+<div class="container">
+  <h1>みんなの投稿</h1>
+
+  <% @posts.each do |post| %>
+    <div class="card">
+
+      <h2><%= post.title %></h2>
+      <p>科目：<%= post.subject %></p>
+      <p>投稿者：<%= post.user.name %></p>
+
+      <% if post.pdf.attached? %>
+        <p>📄 PDF教材あり</p>
+      <% end %>
+
+      <%= link_to "詳細を見る", post_path(post) %>
+
+    </div>
+  <% end %>
+
+  <%= link_to "ホームに戻る", root_path %>
+</div>
