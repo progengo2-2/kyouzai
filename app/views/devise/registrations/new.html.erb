@@ -1,48 +1,72 @@
-<h2>新規ユーザー登録</h2>
+<div class="login-page">
+  <div class="login-card registration-card">
 
-<%= form_for(resource, as: resource_name,
-    url: registration_path(resource_name)) do |f| %>
+    <h1>新規ユーザー登録</h1>
+    <p class="login-subtitle">
+      教材・過去問共有システム
+    </p>
 
-  <%= render "devise/shared/error_messages",
-      resource: resource %>
+    <%= form_for(resource, as: resource_name,
+        url: registration_path(resource_name)) do |f| %>
 
-  <div>
-    <%= f.label :name, "名前" %><br>
-    <%= f.text_field :name, required: true %>
-  </div>
+      <%= render "devise/shared/error_messages",
+          resource: resource %>
 
-  <div>
-    <%= f.label :student_number, "学生番号" %><br>
-    <%= f.text_field :student_number, required: true %>
-  </div>
+      <div class="login-field">
+        <%= f.label :name, "名前" %>
+        <%= f.text_field :name,
+            placeholder: "名前を入力",
+            required: true %>
+      </div>
 
-  <div>
-    <%= f.label :department, "学科" %><br>
-    <%= f.select :department, [
-      "機械工学科",
-      "電気情報工学科",
-      "電子制御工学科",
-      "情報工学科",
-      "環境・建設工学科"
-    ], { prompt: "学科を選択" }, required: true %>
-  </div>
+      <div class="login-field">
+        <%= f.label :student_number, "学生番号" %>
+        <%= f.text_field :student_number,
+            placeholder: "例：E2207",
+            required: true %>
+      </div>
 
-  <div>
-    <%= f.label :password, "パスワード" %><br>
-    <%= f.password_field :password, required: true %>
-  </div>
-
-  <div>
-    <%= f.label :password_confirmation,
-        "パスワード（確認）" %><br>
-    <%= f.password_field :password_confirmation,
+      <div class="login-field">
+        <%= f.label :department, "学科" %>
+        <%= f.select :department, [
+          "機械工学科",
+          "電気情報工学科",
+          "電子制御工学科",
+          "情報工学科",
+          "環境・建設工学科"
+        ], { prompt: "学科を選択" },
         required: true %>
+      </div>
+
+      <div class="login-field">
+        <%= f.label :password, "パスワード" %>
+        <%= f.password_field :password,
+            placeholder: "パスワードを入力",
+            autocomplete: "new-password",
+            required: true %>
+      </div>
+
+      <div class="login-field">
+        <%= f.label :password_confirmation,
+            "パスワード（確認）" %>
+        <%= f.password_field :password_confirmation,
+            placeholder: "もう一度パスワードを入力",
+            autocomplete: "new-password",
+            required: true %>
+      </div>
+
+      <%= f.submit "新規登録",
+          class: "login-button" %>
+
+    <% end %>
+
+    <div class="login-links">
+      <hr>
+      <p>すでにアカウントをお持ちの方</p>
+      <%= link_to "ログイン",
+          new_user_session_path,
+          class: "register-button" %>
+    </div>
+
   </div>
-
-  <div>
-    <%= f.submit "新規登録" %>
-  </div>
-
-<% end %>
-
-<%= link_to "ログイン", new_user_session_path %>
+</div>
