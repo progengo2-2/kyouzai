@@ -1,0 +1,28 @@
+<h2>ログイン</h2>
+
+<% flash.each do |key, message| %>
+  <p style="color: red;"><%= message %></p>
+<% end %>
+
+<%= form_for(resource, as: resource_name,
+    url: user_session_path,
+    html: { data: { turbo: false } }) do |f| %>
+
+  <div>
+    <%= f.label :student_number, "学生番号" %><br>
+    <%= f.text_field :student_number,
+        autofocus: true, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :password, "パスワード" %><br>
+    <%= f.password_field :password, required: true %>
+  </div>
+
+  <div>
+    <%= f.submit "ログイン" %>
+  </div>
+
+<% end %>
+
+<%= link_to "新規登録", new_user_registration_path %>
