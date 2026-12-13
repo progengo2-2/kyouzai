@@ -1,4 +1,25 @@
 class Post < ApplicationRecord
+    CATEGORIES = {
+    "共通科目" => [
+      "数学",
+      "英語",
+      "国語",
+      "物理",
+      "化学",
+      "その他の共通科目"
+    ],
+    "専門科目" => [
+      "機械工学科",
+      "電気情報工学科",
+      "電子制御工学科",
+      "情報工学科",
+      "環境・建設工学科"
+    ]
+  }.freeze
+
+  validates :category,
+    inclusion: { in: CATEGORIES.values.flatten },
+    allow_nil: true
   belongs_to :user
 
   has_one_attached :pdf

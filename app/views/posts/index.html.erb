@@ -1,12 +1,49 @@
 <div class="container">
   <h1>みんなの投稿</h1>
 
+ <div class="search-card">
+
+  <h2>教材の絞り込み</h2>
+
+  <%= form_with url: posts_path,
+      method: :get,
+      local: true,
+      class: "department-search" do %>
+
+    <%= select_tag :category,
+        grouped_options_for_select(
+          Post::CATEGORIES,
+          params[:category]
+        ),
+        include_blank: "すべての教材",
+        class: "department-select" %>
+
+    <%= submit_tag "検索する",
+        class: "search-btn" %>
+
+    <%= link_to "絞り込みを解除",
+        posts_path,
+        class: "reset-btn" %>
+
+  <% end %>
+
+  <p>該当する投稿：<%= @posts.size %>件</p>
+
+</div>
+
   <% @posts.each do |post| %>
     <div class="card">
 
       <h2><%= post.title %></h2>
-      <p>科目：<%= post.subject %></p>
-      <p>投稿者：<%= post.user.name %></p>
+    <p>科目：<%= post.subject %></p>
+      <p class="category-label">
+  分類：<%= post.category.presence || "未分類" %>
+      </p>
+    <p>投稿者：<%= post.user.name %></p>
+
+      <p class="department-label">
+  学科：<%= post.user.department %>
+      </p>
 
       <!-- 画像・PDFプレビュー -->
 <!-- 画像・PDFプレビュー -->

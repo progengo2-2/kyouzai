@@ -404,3 +404,91 @@ label {
   margin: 8px 0;
   border: 1px solid #fecdd3;
 }
+
+/* 学科検索カード */
+.search-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* 検索フォーム */
+.department-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 学科選択 */
+.department-select {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: white;
+  font-size: 16px;
+}
+
+/* 検索ボタン */
+.search-btn {
+  width: auto;
+  background-color: #2563eb;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 絞り込み解除 */
+.container a.reset-btn {
+  background-color: #64748b;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* 学科ラベル */
+.department-label {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* マウスを乗せたとき */
+.search-btn:hover,
+.reset-btn:hover {
+  opacity: 0.8;
+}
+
+/* 教材分類ラベル */
+.category-label {
+  display: inline-block;
+  background-color: #dcfce7;
+  color: #166534;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* 共通科目・専門科目の見出し */
+.department-select optgroup {
+  color: #1e3a8a;
+  font-weight: bold;
+}
+
+.department-select option {
+  color: #334155;
+  font-weight: normal;
+}
