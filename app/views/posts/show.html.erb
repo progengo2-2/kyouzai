@@ -1,0 +1,26 @@
+<div class="container">
+  <h1><%= @post.title %></h1>
+
+  <p>科目：<%= @post.subject %></p>
+  <p>投稿者：<%= @post.user.name %></p>
+  <p><%= @post.content %></p>
+
+  <% if @post.pdf.attached? %>
+
+    <h2>添付教材</h2>
+
+    <p><%= @post.pdf.filename %></p>
+
+    <%= link_to "PDFを閲覧",
+        rails_blob_path(@post.pdf, disposition: "inline"),
+        target: "_blank", rel: "noopener" %>
+
+    <%= link_to "PDFをダウンロード",
+        rails_blob_path(@post.pdf, disposition: "attachment") %>
+
+  <% else %>
+    <p>添付ファイルはありません。</p>
+  <% end %>
+
+  <%= link_to "ホームに戻る", root_path %>
+</div>

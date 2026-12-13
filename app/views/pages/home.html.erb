@@ -1,23 +1,56 @@
-<h1>教材共有システム</h1>
+<div class="container">
+  <h1>教材共有システム</h1>
 
-<% if user_signed_in? %>
+  <% if user_signed_in? %>
 
-  <h2>マイページ</h2>
+    <div class="card">
+      <h2>マイページ</h2>
 
-  <p>名前：<%= current_user.name %></p>
-  <p>学生番号：<%= current_user.student_number %></p>
-  <p>学科：<%= current_user.department %></p>
+      <p>名前：<%= current_user.name %></p>
+      <p>学生番号：<%= current_user.student_number %></p>
+      <p>学科：<%= current_user.department %></p>
+    </div>
 
-  <%= button_to "ログアウト",
-      destroy_user_session_path, method: :delete %>
+    <div class="card">
+      <h2>教材共有</h2>
 
-<% else %>
+      <%= link_to "新規投稿", new_post_path, class: "btn" %>
+      <%= link_to "みんなの投稿", posts_path, class: "btn" %>
+    </div>
 
-  <p style="color: red;">
-    ログインされていません
-  </p>
+    <div class="card">
+      <h2>自分の投稿</h2>
 
-  <%= link_to "新規登録", new_user_registration_path %>
-  <%= link_to "ログイン", new_user_session_path %>
+      <p>投稿件数：<%= current_user.posts.count %>件</p>
 
-<% end %>
+      <% if current_user.posts.exists? %>
+        <% current_user.posts.order(created_at: :desc).each do |post| %>
+
+          <h3><%= post.title %></h3>
+          <p>科目：<%= post.subject %></p>
+          <p><%= post.content %></p>
+
+          <%= link_to "詳細", post_path(post) %>
+          <%= link_to "編集", edit_post_path(post) %>
+
+          <%= button_to "削除", post_path(post), method: :delete %>
+
+          <hr>
+
+        <% end %>
+      <% else %>
+        <p>まだ投稿がありません。</p>
+      <% end %>
+    </div>
+
+    <%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
+
+  <% else %>
+
+    <p style="color: red;">ログインされていません</p>
+
+    <%= link_to "ログイン", new_user_session_path %>
+    <%= link_to "新規登録", new_user_registration_path %>
+
+  <% end %>
+</div>
