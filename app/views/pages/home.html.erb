@@ -30,12 +30,9 @@
 
     <div class="home-post-info">
 
-      <h3><%= post.title %></h3>
-
-      <p>科目：<%= post.subject %></p>
-
-      <p><%= post.content %></p>
-
+      <div class="home-like-count">
+  ❤️ いいね：<%= post.likes.count %>件
+    </div>
       <div class="post-actions">
 
         <%= link_to "詳細を見る", post_path(post),
