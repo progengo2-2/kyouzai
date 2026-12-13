@@ -6,7 +6,7 @@ class Post < ApplicationRecord
   validates :subject, presence: true
 
   validate :pdf_format
-
+  has_many :likes, dependent: :destroy
   private
 
   def pdf_format
