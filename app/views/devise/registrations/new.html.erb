@@ -20,11 +20,20 @@
       </div>
 
       <div class="login-field">
-        <%= f.label :student_number, "学生番号" %>
-        <%= f.text_field :student_number,
-            placeholder: "例：E9999",
-            required: true %>
-      </div>
+  <%= f.label :student_number, "学生番号" %>
+  <%= f.text_field :student_number,
+      placeholder: "例：e1111",
+      required: true,
+      minlength: 5,
+      maxlength: 5,
+      pattern: "[medjc][0-9]{4}",
+      autocapitalize: "none",
+      title: "m・e・d・j・cの小文字1文字と数字4桁を入力してください" %>
+
+  <p class="student-number-hint">
+    学科記号（m・e・d・j・c）＋数字4桁
+  </p>
+</div>
 
       <div class="login-field">
         <%= f.label :department, "学科" %>
