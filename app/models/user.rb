@@ -26,7 +26,7 @@ class User < ApplicationRecord
 }.freeze
 
 validate :student_number_matches_department
-
+has_many :likes, dependent: :destroy
 def student_number_matches_department
   return if student_number.blank?
 

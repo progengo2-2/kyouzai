@@ -207,3 +207,96 @@
 .login-field input:invalid:not(:placeholder-shown) {
   border-color: #dc2626;
 }
+/* 未ログイン時の表示 */
+.guest-card {
+  max-width: 450px;
+  margin: 60px auto;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.guest-icon {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.guest-card h2 {
+  color: #dc2626;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.guest-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.guest-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guest-login,
+.guest-register {
+  display: block;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.guest-login {
+  background: #2563eb;
+  color: white;
+}
+
+.guest-login:hover {
+  background: #1d4ed8;
+  color: white;
+}
+
+.guest-register {
+  background: white;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.guest-register:hover {
+  background: #eff6ff;
+}
+/* いいね機能 */
+.like-area {
+  margin: 15px 0;
+}
+
+.like-button {
+  background: white;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.like-button:hover {
+  background: #fff1f2;
+  color: #e11d48;
+  border-color: #e11d48;
+}
+
+.like-button.liked {
+  background: #ffe4e6;
+  color: #e11d48;
+  border-color: #e11d48;
+}

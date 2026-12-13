@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users
   root "pages#home"
-  resources :posts
+  resources :posts do
+  resource :like, only: [:create, :destroy]
+end
 end

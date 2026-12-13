@@ -57,10 +57,25 @@
 
   <% else %>
 
-    <p style="color: red;">ログインされていません</p>
+    <div class="guest-card">
 
-    <%= link_to "ログイン", new_user_session_path %>
-    <%= link_to "新規登録", new_user_registration_path %>
+  <div class="guest-icon">🔒</div>
+
+  <h2>ログインされていません</h2>
+
+  <p>教材の閲覧・共有にはログインが必要です。</p>
+
+  <div class="guest-buttons">
+    <%= link_to "ログイン",
+        new_user_session_path,
+        class: "guest-login" %>
+
+    <%= link_to "新規登録",
+        new_user_registration_path,
+        class: "guest-register" %>
+  </div>
+
+</div>
 
   <% end %>
 </div>

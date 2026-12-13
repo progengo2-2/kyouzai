@@ -12,11 +12,39 @@
         <p>📄 PDF教材あり</p>
       <% end %>
 
-      <% if post.images.attached? %>
+       <% if post.images.attached? %>
   　　　<p>🖼️ 画像教材：<%= post.images.count %>枚</p>
 　　　<% end %>
-
+      
       <%= link_to "詳細を見る", post_path(post) %>
+      
+      <div class="like-area">
+
+        <% if user_signed_in? %>
+
+          <% if post.likes.exists?(user_id: current_user.id) %>
+
+            <%= button_to "♥ いいね済み #{post.likes.count}",
+                post_like_path(post),
+                method: :delete,
+                class: "like-button liked" %>
+
+          <% else %>
+
+            <%= button_to "♡ いいね #{post.likes.count}",
+                post_like_path(post),
+                method: :post,
+                class: "like-button" %>
+
+          <% end %>
+
+        <% else %>
+
+          <span>♡ <%= post.likes.count %></span>
+
+        <% end %>
+
+      </div>
 
     </div>
   <% end %>
