@@ -17,6 +17,27 @@ class User < ApplicationRecord
             message: "はm・e・d・j・cのいずれかの小文字と数字4桁で入力してください"
           }
 
+  DEPARTMENT_CODES = {
+  "m" => "機械工学科",
+  "e" => "電気情報工学科",
+  "d" => "電子制御工学科",
+  "j" => "情報工学科",
+  "c" => "環境・建設工学科"
+}.freeze
+
+validate :student_number_matches_department
+
+def student_number_matches_department
+  return if student_number.blank?
+
+  expected_department = DEPARTMENT_CODES[student_number[0]]
+
+  if expected_department != department
+    errors.add(:department,
+      "が学生番号の学科記号と一致していません")
+  end
+end
+
   def email_required?
     false
   end
