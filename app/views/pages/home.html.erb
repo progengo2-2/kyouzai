@@ -30,10 +30,20 @@
           <p>科目：<%= post.subject %></p>
           <p><%= post.content %></p>
 
-          <%= link_to "詳細", post_path(post) %>
-          <%= link_to "編集", edit_post_path(post) %>
+          <div class="post-actions">
 
-          <%= button_to "削除", post_path(post), method: :delete %>
+  <%= link_to "詳細を見る", post_path(post),
+      class: "action-btn detail-btn" %>
+
+  <%= link_to "編集", edit_post_path(post),
+      class: "action-btn edit-btn" %>
+
+  <%= button_to "削除", post_path(post),
+      method: :delete,
+      class: "action-btn delete-btn",
+      form: { data: { turbo_confirm: "本当に削除しますか？" } } %>
+
+</div>
 
           <hr>
 

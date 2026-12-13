@@ -19,12 +19,33 @@
     <%= f.text_area :content, rows: 6 %>
   </div>
 
-  <div>
-    <%= f.label :pdf, "PDFファイル" %>
+  <div class="pdf-card">
+    <h3>PDFファイル</h3>
+
     <%= f.file_field :pdf, accept: "application/pdf" %>
+
     <p>PDF形式・最大20MB</p>
   </div>
 
-  <%= f.submit "投稿する" %>
+  <div class="pdf-card">
+    <h3>画像ファイル</h3>
+
+    <% post.images.each do |image| %>
+      <% if image.persisted? %>
+        <%= f.hidden_field :images,
+            multiple: true,
+            value: image.signed_id %>
+      <% end %>
+    <% end %>
+
+    <%= f.file_field :images,
+        multiple: true,
+        accept: "image/jpeg,image/png,image/webp" %>
+
+    <p>JPG・PNG・WebP形式</p>
+    <p>複数選択可能・1枚最大10MB</p>
+  </div>
+
+  <%= f.submit "保存する" %>
 
 <% end %>
