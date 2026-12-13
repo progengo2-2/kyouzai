@@ -96,3 +96,46 @@ label {
     padding: 15px;
   }
 }
+.post-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.post-actions form {
+  margin: 0;
+}
+
+.post-actions .action-btn {
+  display: inline-block;
+  width: auto;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.post-actions .detail-btn {
+  background-color: #2563eb;
+}
+
+.post-actions .edit-btn {
+  background-color: #059669;
+}
+
+.post-actions .delete-btn {
+  background-color: #dc2626;
+}
+
+.post-actions .action-btn:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
