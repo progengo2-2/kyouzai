@@ -46,6 +46,7 @@
     <p>複数選択可能・1枚最大10MB</p>
   </div>
 
-  <%= f.submit "保存する" %>
+    <%= f.submit post.new_record? ? "投稿する" : "変更を保存する",
+      class: "btn" %>
 
 <% end %>

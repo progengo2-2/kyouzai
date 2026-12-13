@@ -26,26 +26,83 @@
       <% if current_user.posts.exists? %>
         <% current_user.posts.order(created_at: :desc).each do |post| %>
 
-          <h3><%= post.title %></h3>
-          <p>科目：<%= post.subject %></p>
-          <p><%= post.content %></p>
+  <div class="home-post">
 
-          <div class="post-actions">
+    <div class="home-post-info">
 
-  <%= link_to "詳細を見る", post_path(post),
-      class: "action-btn detail-btn" %>
+      <h3><%= post.title %></h3>
 
-  <%= link_to "編集", edit_post_path(post),
-      class: "action-btn edit-btn" %>
+      <p>科目：<%= post.subject %></p>
 
-  <%= button_to "削除", post_path(post),
-      method: :delete,
-      class: "action-btn delete-btn",
-      form: { data: { turbo_confirm: "本当に削除しますか？" } } %>
+      <p><%= post.content %></p>
+
+      <div class="post-actions">
+
+        <%= link_to "詳細を見る", post_path(post),
+            class: "action-btn detail-btn" %>
+
+        <%= link_to "編集", edit_post_path(post),
+            class: "action-btn edit-btn" %>
+
+        <%= button_to "削除", post_path(post),
+            method: :delete,
+            class: "action-btn delete-btn",
+            form: { data: { turbo_confirm: "本当に削除しますか？" } } %>
+
+      </div>
+
+    </div>
+
+    <div class="home-post-previews">
+
+  <% if post.pdf.attached? && post.pdf.previewable? %>
+
+    <%= link_to rails_blob_path(post.pdf, disposition: "inline"),
+        target: "_blank", rel: "noopener" do %>
+
+      <%= image_tag post.pdf.preview({}),
+          class: "home-preview-image" %>
+
+    <% end %>
+
+  <% end %>
+
+ <% if post.images.attached? %>
+
+  <div class="image-scroll-container">
+
+    <div class="image-scroll">
+
+      <% post.images.each do |image| %>
+
+        <%= link_to rails_blob_path(image, disposition: "inline"),
+            target: "_blank", rel: "noopener" do %>
+
+          <%= image_tag image,
+              class: "home-preview-image" %>
+
+        <% end %>
+
+      <% end %>
+
+    </div>
+
+    <p class="image-scroll-label">
+      画像：<%= post.images.count %>枚
+      <% if post.images.count > 1 %>
+        （横スクロール →）
+      <% end %>
+    </p>
+
+  </div>
+
+<% end %>
 
 </div>
 
-          <hr>
+  </div>
+
+  <hr>
 
         <% end %>
       <% else %>
