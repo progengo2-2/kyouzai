@@ -1,28 +1,46 @@
-<h2>ログイン</h2>
+<div class="login-page">
+  <div class="login-card">
 
-<% flash.each do |key, message| %>
-  <p style="color: red;"><%= message %></p>
-<% end %>
+    <h1>ログイン</h1>
+    <p class="login-subtitle">
+      教材・過去問共有システム
+    </p>
 
-<%= form_for(resource, as: resource_name,
-    url: user_session_path,
-    html: { data: { turbo: false } }) do |f| %>
+    <% flash.each do |key, message| %>
+      <p class="login-error"><%= message %></p>
+    <% end %>
 
-  <div>
-    <%= f.label :student_number, "学生番号" %><br>
-    <%= f.text_field :student_number,
-        autofocus: true, required: true %>
+    <%= form_for(resource, as: resource_name,
+        url: user_session_path,
+        html: { data: { turbo: false } }) do |f| %>
+
+      <div class="login-field">
+        <%= f.label :student_number, "学生番号" %>
+        <%= f.text_field :student_number,
+            autofocus: true,
+            placeholder: "例：E2207",
+            required: true %>
+      </div>
+
+      <div class="login-field">
+        <%= f.label :password, "パスワード" %>
+        <%= f.password_field :password,
+            placeholder: "パスワードを入力",
+            required: true %>
+      </div>
+
+      <%= f.submit "ログイン",
+          class: "login-button" %>
+
+    <% end %>
+
+    <div class="login-links">
+      <hr>
+      <p>アカウントをお持ちでない方</p>
+      <%= link_to "新規登録",
+          new_user_registration_path,
+          class: "register-button" %>
+    </div>
+
   </div>
-
-  <div>
-    <%= f.label :password, "パスワード" %><br>
-    <%= f.password_field :password, required: true %>
-  </div>
-
-  <div>
-    <%= f.submit "ログイン" %>
-  </div>
-
-<% end %>
-
-<%= link_to "新規登録", new_user_registration_path %>
+</div>
