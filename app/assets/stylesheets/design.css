@@ -390,3 +390,17 @@ label {
   text-align: center;
   margin: 5px 0;
 }
+
+/* ホーム画面のいいね数 */
+.home-like-count {
+  display: inline-flex;
+  align-items: center;
+  background-color: #fff1f2;
+  color: #e11d48;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 8px 0;
+  border: 1px solid #fecdd3;
+}
