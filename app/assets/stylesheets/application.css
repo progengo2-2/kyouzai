@@ -395,3 +395,313 @@
   color: #64748b;
   font-size: 14px;
 }
+/* 投稿画像・PDFプレビュー */
+.post-previews {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(140px, 1fr)
+  );
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.preview-item {
+  min-width: 0;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.post-preview-image {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #f1f5f9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.post-preview-image:hover {
+  opacity: 0.8;
+}
+
+.preview-item p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 8px 0 0;
+}
+
+/* 投稿一覧のコメント */
+.post-comments {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.post-comments h3 {
+  font-size: 17px;
+  color: #334155;
+  margin-bottom: 15px;
+}
+
+.post-comments .comment-card {
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.post-comments .comment-content {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+/* 詳細を見るボタン */
+.post-detail-button {
+  display: block;
+  text-align: center;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.post-detail-button:hover {
+  background: #eff6ff;
+}
+.post-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.preview-item {
+  flex: 1 1 250px;
+  min-width: 0;
+  background: #f8fafc;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.post-preview-image {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.pdf-preview {
+  width: 100%;
+  height: 300px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+.post-previews {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(180px, 1fr)
+  );
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.preview-item {
+  min-width: 0;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.feed-image {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.feed-image:hover {
+  opacity: 0.8;
+}
+
+/* 投稿一覧をコンパクトにする */
+.container > .card {
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.container > .card > h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.container > .card > p {
+  font-size: 13px;
+  margin: 3px 0;
+}
+
+/* 画像・PDF */
+.post-previews {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.post-previews .preview-item {
+  flex: 0 1 200px;
+  width: 200px;
+  max-width: 100%;
+  padding: 6px;
+  background: transparent;
+  border: none;
+}
+
+.preview-item h3 {
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.post-previews .feed-image {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.preview-item p {
+  font-size: 11px;
+  margin: 3px 0;
+}
+
+/* いいね */
+.like-area {
+  margin: 5px 0;
+}
+
+.like-button {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* コメント欄 */
+.post-comments {
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.post-comments h3 {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.post-comments .comment-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 10px;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.post-comments .comment-content {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.post-comments .comment-date {
+  font-size: 10px;
+  margin-left: auto;
+}
+
+/* コメント入力欄とボタンを横並び */
+.post-comments form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.post-comments .comment-input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 34px;
+  min-height: 34px;
+  padding: 6px 8px;
+  margin: 0;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.post-comments .comment-submit {
+  width: auto;
+  padding: 8px 14px;
+  margin: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 詳細ボタン */
+.post-detail-button {
+  display: inline-block;
+  width: auto;
+  padding: 6px 12px;
+  margin-top: 5px;
+  font-size: 12px;
+}
+/* 詳細ページのPDFプレビュー修正 */
+.pdf-card .pdf-preview {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  padding: 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* PDF画像を枠内に収める */
+.pdf-card .pdf-preview-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  margin: 0 auto;
+  position: static;
+}
+
+/* プレビュー説明文 */
+.pdf-card .pdf-preview p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* PDF閲覧・ダウンロードボタン */
+.pdf-card .pdf-actions {
+  position: static;
+  margin-top: 15px;
+}
