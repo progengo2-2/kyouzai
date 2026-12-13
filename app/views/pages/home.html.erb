@@ -1,0 +1,23 @@
+<h1>教材共有システム</h1>
+
+<% if user_signed_in? %>
+
+  <h2>マイページ</h2>
+
+  <p>名前：<%= current_user.name %></p>
+  <p>学生番号：<%= current_user.student_number %></p>
+  <p>学科：<%= current_user.department %></p>
+
+  <%= button_to "ログアウト",
+      destroy_user_session_path, method: :delete %>
+
+<% else %>
+
+  <p style="color: red;">
+    ログインされていません
+  </p>
+
+  <%= link_to "新規登録", new_user_registration_path %>
+  <%= link_to "ログイン", new_user_session_path %>
+
+<% end %>
