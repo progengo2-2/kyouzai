@@ -268,3 +268,125 @@ label {
   font-weight: bold;
   margin-top: 15px;
 }
+
+/* ホームの投稿レイアウト */
+.home-post {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 15px 0;
+}
+
+/* 左側の投稿情報 */
+.home-post-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 右側のプレビュー */
+.home-post-previews {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* プレビュー画像 */
+.home-preview-image {
+  display: block;
+  width: 150px;
+  height: 190px;
+  object-fit: contain;
+  background-color: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* プレビューのリンク装飾を解除 */
+.container .home-post-previews a {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  .home-post {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-post-previews {
+    justify-content: flex-start;
+  }
+}
+
+.home-preview-image {
+  cursor: zoom-in;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.home-preview-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* 画像スクロールの表示範囲 */
+.image-scroll-container {
+  width: 152px;
+  min-width: 152px;
+}
+
+/* 横スクロール */
+.image-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  border-radius: 8px;
+  padding-bottom: 8px;
+}
+
+/* 画像を1枚ずつ表示 */
+.container .image-scroll a {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* プレビュー画像 */
+.image-scroll .home-preview-image {
+  width: 100%;
+  height: 190px;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+/* スクロールバー */
+.image-scroll::-webkit-scrollbar {
+  height: 7px;
+}
+
+.image-scroll::-webkit-scrollbar-track {
+  background-color: #e2e8f0;
+  border-radius: 10px;
+}
+
+.image-scroll::-webkit-scrollbar-thumb {
+  background-color: #2563eb;
+  border-radius: 10px;
+}
+
+/* 画像枚数の表示 */
+.image-scroll-label {
+  font-size: 12px;
+  color: #64748b;
+  text-align: center;
+  margin: 5px 0;
+}
