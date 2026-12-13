@@ -47,7 +47,9 @@ class PostsController < ApplicationController
     @post = current_user.posts.find(params[:id])
   end
 
-   def post_params
-    params.require(:post).permit(:title, :subject, :content, :pdf)
+    def post_params
+    params.require(:post).permit(
+      :title, :subject, :content, :pdf, images: []
+    )
   end
 end

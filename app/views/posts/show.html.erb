@@ -1,4 +1,5 @@
 <div class="container">
+
   <h1><%= @post.title %></h1>
 
   <p>科目：<%= @post.subject %></p>
@@ -7,20 +8,93 @@
 
   <% if @post.pdf.attached? %>
 
-    <h2>添付教材</h2>
+    <div class="pdf-card">
+     <h2>添付PDF教材</h2>
 
-    <p><%= @post.pdf.filename %></p>
+<div class="pdf-filename">
+  📄 <%= @post.pdf.filename %>
+</div>
 
-    <%= link_to "PDFを閲覧",
-        rails_blob_path(@post.pdf, disposition: "inline"),
-        target: "_blank", rel: "noopener" %>
+<% if @post.pdf.previewable? %>
 
-    <%= link_to "PDFをダウンロード",
-        rails_blob_path(@post.pdf, disposition: "attachment") %>
+  <div class="pdf-preview">
+    <%= image_tag @post.pdf.preview({}),
+    class: "pdf-preview-image",
+    alt: "PDFの1ページ目" %>
 
-  <% else %>
-    <p>添付ファイルはありません。</p>
+    <p>PDFプレビュー（1ページ目）</p>
+  </div>
+
+<% else %>
+
+  <p style="color: red;">
+    PDFプレビューを生成できません。
+  </p>
+
+<% end %>
+
+      <div class="pdf-actions">
+
+        <%= link_to "PDFを閲覧",
+            rails_blob_path(@post.pdf, disposition: "inline"),
+            target: "_blank",
+            rel: "noopener",
+            class: "pdf-btn pdf-view-btn" %>
+
+        <%= link_to "PDFをダウンロード",
+            rails_blob_path(@post.pdf, disposition: "attachment"),
+            class: "pdf-btn pdf-download-btn" %>
+
+      </div>
+    </div>
+
   <% end %>
 
-  <%= link_to "ホームに戻る", root_path %>
+  <% if @post.images.attached? %>
+
+    <div class="pdf-card">
+      <h2>添付画像</h2>
+
+      <div class="image-grid">
+
+        <% @post.images.each do |image| %>
+
+          <div class="image-card">
+
+            <%= image_tag image,
+                class: "uploaded-image" %>
+
+            <p><%= image.filename %></p>
+
+            <div class="pdf-actions">
+
+              <%= link_to "画像を拡大",
+                  rails_blob_path(image, disposition: "inline"),
+                  target: "_blank",
+                  rel: "noopener",
+                  class: "pdf-btn pdf-view-btn" %>
+
+              <%= link_to "画像をダウンロード",
+                  rails_blob_path(image, disposition: "attachment"),
+                  class: "pdf-btn pdf-download-btn" %>
+
+            </div>
+
+          </div>
+
+        <% end %>
+
+      </div>
+    </div>
+
+  <% end %>
+
+  <% unless @post.pdf.attached? || @post.images.attached? %>
+    <p>添付教材はありません。</p>
+  <% end %>
+
+  <%= link_to "← ホームに戻る",
+      root_path,
+      class: "pdf-btn pdf-back-btn" %>
+
 </div>
