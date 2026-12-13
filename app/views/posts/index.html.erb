@@ -15,7 +15,9 @@
        <% if post.images.attached? %>
      <p>🖼️ 画像教材：<%= post.images.count %>枚</p>
    <% end %>
-      
+      <p class="comment-count">
+  💬 コメント <%= post.comments.count %>件
+</p>
       <%= link_to "詳細を見る", post_path(post) %>
       
       <div class="like-area">

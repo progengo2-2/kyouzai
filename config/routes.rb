@@ -4,4 +4,8 @@ Rails.application.routes.draw do
   resources :posts do
   resource :like, only: [:create, :destroy]
 end
+resources :posts do
+  resource :like, only: [:create, :destroy]
+  resources :comments, only: [:create, :destroy]
+end
 end

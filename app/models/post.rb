@@ -11,6 +11,8 @@ class Post < ApplicationRecord
   has_many :likes, dependent: :destroy
   validate :image_format
 
+  has_many :comments, dependent: :destroy
+  
   private
 
   def pdf_format

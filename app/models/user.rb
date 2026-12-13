@@ -27,6 +27,9 @@ class User < ApplicationRecord
 
 validate :student_number_matches_department
 has_many :likes, dependent: :destroy
+
+has_many :comments, dependent: :destroy
+
 def student_number_matches_department
   return if student_number.blank?
 

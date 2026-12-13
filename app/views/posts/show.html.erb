@@ -93,6 +93,79 @@
     <p>添付教材はありません。</p>
   <% end %>
 
+<div class="comment-section">
+
+  <h2>コメント（<%= @post.comments.count %>件）</h2>
+
+  <% if @post.comments.empty? %>
+    <p class="no-comments">
+      まだコメントはありません。
+    </p>
+  <% end %>
+
+  <% @post.comments.includes(:user).order(created_at: :asc).each do |comment| %>
+
+    <div class="comment-card">
+
+      <div class="comment-header">
+        <strong><%= comment.user.name %></strong>
+
+        <span class="comment-date">
+          <%= comment.created_at.in_time_zone("Tokyo").strftime("%Y/%m/%d %H:%M") %>
+        </span>
+      </div>
+
+      <p class="comment-content">
+        <%= comment.content %>
+      </p>
+
+      <% if user_signed_in? && comment.user_id == current_user.id %>
+
+        <%= button_to "削除",
+            post_comment_path(@post, comment),
+            method: :delete,
+            class: "comment-delete",
+            form: {
+              data: {
+                turbo_confirm: "コメントを削除しますか？"
+              }
+            } %>
+
+      <% end %>
+
+    </div>
+
+  <% end %>
+
+  <% if user_signed_in? %>
+
+    <%= form_with model: [@post, Comment.new],
+        local: true do |f| %>
+
+      <%= f.text_area :content,
+          placeholder: "コメントを入力してください...",
+          rows: 4,
+          maxlength: 500,
+          required: true,
+          class: "comment-input" %>
+
+      <%= f.submit "コメントを投稿",
+          class: "comment-submit" %>
+
+    <% end %>
+
+  <% else %>
+
+    <p style="color: red;">
+      コメントするにはログインが必要です。
+    </p>
+
+    <%= link_to "ログイン", new_user_session_path %>
+
+  <% end %>
+
+</div>
+
   <%= link_to "← ホームに戻る",
       root_path,
       class: "pdf-btn pdf-back-btn" %>
