@@ -12,6 +12,7 @@ class Post < ApplicationRecord
   validate :image_format
 
   has_many :comments, dependent: :destroy
+  has_one_attached :image
   
   private
 

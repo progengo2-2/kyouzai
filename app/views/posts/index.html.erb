@@ -8,18 +8,64 @@
       <p>科目：<%= post.subject %></p>
       <p>投稿者：<%= post.user.name %></p>
 
-      <% if post.pdf.attached? %>
-        <p>📄 PDF教材あり</p>
+      <!-- 画像・PDFプレビュー -->
+<!-- 画像・PDFプレビュー -->
+<div class="post-previews">
+
+  <!-- 画像表示 -->
+  <% if post.images.attached? %>
+
+    <% post.images.each do |image| %>
+
+      <div class="preview-item">
+
+        <h3>添付画像</h3>
+
+        <%= link_to post_path(post) do %>
+          <%= image_tag image,
+              class: "feed-image",
+              alt: "投稿画像" %>
+        <% end %>
+
+      </div>
+
+    <% end %>
+
+  <% end %>
+
+  <!-- PDF表示 -->
+  <% if post.pdf.attached? %>
+
+    <div class="preview-item">
+
+      <h3>PDF教材</h3>
+
+      <% if post.pdf.previewable? %>
+
+        <%= link_to post_path(post) do %>
+
+          <%= image_tag post.pdf.preview({}),
+              class: "feed-image",
+              alt: "PDFの1ページ目" %>
+
+        <% end %>
+
+        <p>PDFプレビュー（1ページ目）</p>
+
       <% end %>
 
-       <% if post.images.attached? %>
-     <p>🖼️ 画像教材：<%= post.images.count %>枚</p>
-   <% end %>
-      <p class="comment-count">
-  💬 コメント <%= post.comments.count %>件
-</p>
-      <%= link_to "詳細を見る", post_path(post) %>
-      
+      <%= link_to "PDFを開く",
+          rails_blob_path(post.pdf, disposition: "inline"),
+          target: "_blank",
+          rel: "noopener" %>
+
+    </div>
+
+  <% end %>
+
+</div>
+
+      <!-- いいね機能 -->
       <div class="like-area">
 
         <% if user_signed_in? %>
@@ -47,6 +93,63 @@
         <% end %>
 
       </div>
+
+      <!-- コメント表示 -->
+      <div class="post-comments">
+
+        <h3>💬 コメント（<%= post.comments.count %>件）</h3>
+
+        <% if post.comments.empty? %>
+          <p class="no-comments">
+            まだコメントはありません。
+          </p>
+        <% end %>
+
+        <% post.comments.includes(:user)
+            .order(created_at: :desc)
+            .limit(2).each do |comment| %>
+
+          <div class="comment-card">
+
+            <strong><%= comment.user.name %></strong>
+
+            <p class="comment-content">
+              <%= comment.content %>
+            </p>
+
+            <span class="comment-date">
+              <%= comment.created_at.in_time_zone("Tokyo")
+                  .strftime("%m/%d %H:%M") %>
+            </span>
+
+          </div>
+
+        <% end %>
+
+        <% if user_signed_in? %>
+
+          <%= form_with model: [post, Comment.new],
+              local: true do |f| %>
+
+            <%= f.text_area :content,
+                placeholder: "コメントを入力...",
+                rows: 2,
+                maxlength: 500,
+                required: true,
+                class: "comment-input" %>
+
+          <%= f.submit "投稿",
+    class: "comment-submit" %>
+
+          <% end %>
+
+        <% end %>
+
+      </div>
+
+      <%= link_to "詳細を見る",
+          post_path(post),
+          class: "post-detail-button" %>
 
     </div>
   <% end %>
