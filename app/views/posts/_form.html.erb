@@ -13,6 +13,17 @@
     <%= f.label :subject, "科目名" %>
     <%= f.text_field :subject, required: true %>
   </div>
+  <div>
+  <%= f.label :category, "教材の分類" %>
+
+  <%= f.select :category,
+      grouped_options_for_select(
+        Post::CATEGORIES,
+        post.category
+      ),
+      { include_blank: "分類を選択してください" },
+      { required: true } %>
+</div>
 
   <div>
     <%= f.label :content, "説明・補足" %>
