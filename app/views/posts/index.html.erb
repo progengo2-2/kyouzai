@@ -12,6 +12,10 @@
         <p>📄 PDF教材あり</p>
       <% end %>
 
+      <% if post.images.attached? %>
+  　　　<p>🖼️ 画像教材：<%= post.images.count %>枚</p>
+　　　<% end %>
+
       <%= link_to "詳細を見る", post_path(post) %>
 
     </div>

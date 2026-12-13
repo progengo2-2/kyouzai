@@ -74,3 +74,5 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver", "~> 4.11"
 end
+
+gem "image_processing", "~> 2.3"
